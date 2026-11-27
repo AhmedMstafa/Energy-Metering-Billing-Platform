@@ -62,7 +62,7 @@ public sealed class CreateTariffHandler(IApplicationDbContext db) : IRequestHand
             tariff.TimeBands.Add(new TariffTimeBand(
                 IdGenerator.New("band"),
                 tariff.Id,
-                band.BandType,
+                band.BandName,
                 band.StartTime,
                 band.EndTime,
                 band.RatePerKwh.Round4())

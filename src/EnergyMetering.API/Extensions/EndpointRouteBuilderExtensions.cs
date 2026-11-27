@@ -1,5 +1,4 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Routing;
+using EnergyMetering.API.Endpoints;
 
 namespace EnergyMetering.API.Extensions;
 
@@ -15,7 +14,12 @@ public static class EndpointRouteBuilderExtensions
         var group = endpoints.MapGroup(ApiBasePath)
                              .WithTags("Energy Metering & Billing");
 
-        // Phase 6 maps the meter, reading, tariff, billing, reconciliation and compliance endpoints.
+        MeterEndpoints.Map(group);
+        ReadingEndpoints.Map(group);
+        TariffEndpoints.Map(group);
+        BillingEndpoints.Map(group);
+        ReconciliationEndpoints.Map(group);
+        ComplianceEndpoints.Map(group);
 
         return endpoints;
     }

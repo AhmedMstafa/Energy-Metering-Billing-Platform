@@ -108,20 +108,20 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 6: Minimal APIs & Interactive Scalar Documentation (NO Controllers!)
-- [ ] **6.1 Minimal API Structure & Route Groups**
-  - [ ] Create route group `app.MapGroup("/api/v1/energy_conversion")`.
-  - [ ] Implement `MeterEndpoints.Map(group)` (Register, BulkImport, Deactivate, Telemetry, Calibration, Audit).
-  - [ ] Implement `ReadingEndpoints.Map(group)` (IngestBatch, CorrectReading, DetectNegative).
-  - [ ] Implement `TariffEndpoints.Map(group)` (CreateTariff, Simulate, ManageSimulations).
-  - [ ] Implement `BillingEndpoints.Map(group)` (RunBillingJob, ExportBillingCsv).
-  - [ ] Implement `ReconciliationEndpoints.Map(group)` (ImportBankStatement, ManualMatch, Settlement).
-  - [ ] Implement `ComplianceEndpoints.Map(group)` (RegulatoryReport, CustomerConsumption, Webhooks).
-- [ ] **6.2 Middlewares, Scalar UI & Observability**
-  - [ ] Implement `ExceptionHandlingMiddleware` (Returns RFC 7807 `ProblemDetails`).
-  - [ ] Implement `IdempotencyMiddleware` (Inspects `Idempotency-Key` header).
-  - [ ] Configure `Scalar.AspNetCore` (`app.MapScalarApiReference()`) accessible at `/scalar/v1`.
-  - [ ] Configure Serilog Seq sink for central structured logging.
-- [ ] **6.3 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
+- [x] **6.1 Minimal API Structure & Route Groups**
+  - [x] Create route group `app.MapGroup("/api/v1/energy_conversion")`.
+  - [x] Implement `MeterEndpoints.Map(group)` (Register, BulkImport, Deactivate, Telemetry, Calibration, Audit).
+  - [x] Implement `ReadingEndpoints.Map(group)` (IngestBatch, CorrectReading, DetectNegative).
+  - [x] Implement `TariffEndpoints.Map(group)` (CreateTariff, Simulate, ManageSimulations).
+  - [x] Implement `BillingEndpoints.Map(group)` (RunBillingJob, ExportBillingCsv).
+  - [x] Implement `ReconciliationEndpoints.Map(group)` (ImportBankStatement, ManualMatch, Settlement).
+  - [x] Implement `ComplianceEndpoints.Map(group)` (RegulatoryReport, CustomerConsumption, Webhooks).
+- [x] **6.2 Middlewares, Scalar UI & Observability**
+  - [x] Implement `ExceptionHandlingMiddleware` (Returns RFC 7807 `ProblemDetails`).
+  - [x] Implement `IdempotencyMiddleware` (Inspects `Idempotency-Key` header).
+  - [x] Configure `Scalar.AspNetCore` (`app.MapScalarApiReference()`) accessible at `/scalar/v1`.
+  - [x] Configure Serilog Seq sink for central structured logging.
+- [x] **6.3 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
 
 ---
 

@@ -17,7 +17,7 @@ public sealed class IdempotencyService(IApplicationDbContext db) : IIdempotencyS
 
         return record is null || record.StatusCode is null || record.ResponseJson is null
             ? null
-            : new IdempotencyRecordDto(record.StatusCode.Value, record.ResponseJson);
+            : new IdempotencyRecordDto(record.StatusCode.Value, record.ResponseJson, record.RequestHash);
     }
 
     public async Task StoreAsync(

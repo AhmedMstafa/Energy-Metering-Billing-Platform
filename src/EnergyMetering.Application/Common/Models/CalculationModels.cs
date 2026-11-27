@@ -21,6 +21,6 @@ public sealed record BillingRunDto(
     decimal TotalBilledAmount,
     string Currency);
 
-public sealed record IdempotencyRecordDto(int StatusCode, string ResponseJson);
+public sealed record IdempotencyRecordDto(int StatusCode, string ResponseJson, string RequestHash);
 
 public sealed record PaymentMatchResultDto(int AutoMatchedCount, int UnmatchedCount);

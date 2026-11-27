@@ -2,7 +2,7 @@ using EnergyMetering.Domain.Enums;
 
 namespace EnergyMetering.Application.Features.Tariffs;
 
-public sealed record TimeBandRequest(TimeBandType BandType, TimeSpan StartTime, TimeSpan EndTime, decimal RatePerKwh);
+public sealed record TimeBandRequest(TimeBandType BandName, TimeSpan StartTime, TimeSpan EndTime, decimal RatePerKwh);
 
 public sealed record TierRequest(int TierNumber, decimal? MaxKwh, decimal Multiplier);
 
