@@ -54,6 +54,12 @@ public sealed class ApplicationDbContext : DbContext, IApplicationDbContext
     IQueryable<AuditLog> IApplicationDbContext.AuditLogs => AuditLogs;
     IQueryable<IdempotencyKey> IApplicationDbContext.IdempotencyKeys => IdempotencyKeys;
 
+    public async Task<Tariff?> GetTariffWithDetailsAsync(string tariffId, CancellationToken cancellationToken = default) =>
+        await Tariffs
+            .Include(x => x.TimeBands)
+            .Include(x => x.Tiers)
+            .FirstOrDefaultAsync(x => x.Id == tariffId, cancellationToken);
+
     void IApplicationDbContext.Add<TEntity>(TEntity entity) => Set<TEntity>().Add(entity);
     void IApplicationDbContext.Remove<TEntity>(TEntity entity) => Set<TEntity>().Remove(entity);
 

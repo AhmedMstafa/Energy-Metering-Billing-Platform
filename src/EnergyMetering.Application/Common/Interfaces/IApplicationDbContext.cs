@@ -27,6 +27,8 @@ public interface IApplicationDbContext
     IQueryable<AuditLog> AuditLogs { get; }
     IQueryable<IdempotencyKey> IdempotencyKeys { get; }
 
+    Task<Tariff?> GetTariffWithDetailsAsync(string tariffId, CancellationToken cancellationToken = default);
+
     void Add<TEntity>(TEntity entity) where TEntity : class;
     void Remove<TEntity>(TEntity entity) where TEntity : class;
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

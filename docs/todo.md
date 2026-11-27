@@ -64,26 +64,26 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 4: Application Layer (CQRS & Business Logic)
-- [ ] **4.1 MediatR Pipeline Behaviors**
-  - [ ] Implement `ValidationBehavior<TRequest, TResponse>` with FluentValidation.
-  - [ ] Implement `LoggingBehavior<TRequest, TResponse>` with Correlation ID.
-  - [ ] Implement `TransactionBehavior<TRequest, TResponse>` for atomic DB commits.
-- [ ] **4.2 Meter Management Commands & Queries**
-  - [ ] `RegisterMeterCommand` + Handler + Validator.
-  - [ ] `BulkImportMetersCommand` + Handler (CSV/JSON batch import).
-  - [ ] `DeactivateMeterCommand` + Handler (records final reading).
-  - [ ] `GetReadingTelemetryQuery` + Handler.
-  - [ ] `UploadCalibrationDataCommand` + Handler.
-  - [ ] `GetAuditTrailForMeterQuery` + Handler.
-- [ ] **4.3 Reading Ingestion & Anomaly Commands**
-  - [ ] `IngestReadingsBatchCommand` + Handler (high-throughput batch ingestion, delta computation, rollover detection, anomaly flagging).
-  - [ ] `CorrectReadingCommand` + Handler (retroactive correction + credit note trigger).
-  - [ ] `DetectNegativeConsumptionQuery` + Handler.
-- [ ] **4.4 Tariff Management & Simulation**
-  - [ ] `CreateTariffCommand` + Handler.
-  - [ ] `SimulateTariffOnMeterCommand` + Handler (computes simulated costs on historical intervals).
-  - [ ] `ManageTariffSimulationsCommand` + Handler.
-- [ ] **4.5 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
+- [x] **4.1 MediatR Pipeline Behaviors**
+  - [x] Implement `ValidationBehavior<TRequest, TResponse>` with FluentValidation.
+  - [x] Implement `LoggingBehavior<TRequest, TResponse>` with Correlation ID.
+  - [x] Implement `TransactionBehavior<TRequest, TResponse>` for atomic DB commits.
+- [x] **4.2 Meter Management Commands & Queries**
+  - [x] `RegisterMeterCommand` + Handler + Validator.
+  - [x] `BulkImportMetersCommand` + Handler (CSV/JSON batch import).
+  - [x] `DeactivateMeterCommand` + Handler (records final reading).
+  - [x] `GetReadingTelemetryQuery` + Handler.
+  - [x] `UploadCalibrationDataCommand` + Handler.
+  - [x] `GetAuditTrailForMeterQuery` + Handler.
+- [x] **4.3 Reading Ingestion & Anomaly Commands**
+  - [x] `IngestReadingsBatchCommand` + Handler (high-throughput batch ingestion, delta computation, rollover detection, anomaly flagging).
+  - [x] `CorrectReadingCommand` + Handler (retroactive correction + credit note trigger).
+  - [x] `DetectNegativeConsumptionQuery` + Handler.
+- [x] **4.4 Tariff Management & Simulation**
+  - [x] `CreateTariffCommand` + Handler.
+  - [x] `SimulateTariffOnMeterCommand` + Handler (computes simulated costs on historical intervals).
+  - [x] `ManageTariffSimulationsCommand` + Handler.
+- [x] **4.5 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
 
 ---
 
