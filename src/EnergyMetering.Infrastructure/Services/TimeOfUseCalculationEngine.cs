@@ -126,7 +126,11 @@ public sealed class TimeOfUseCalculationEngine : ITariffEngine
         DateTimeOffset periodEnd)
     {
         var segments = new List<(DateTimeOffset, DateTimeOffset, TimeBandType)>();
-        var day = new DateTimeOffset(periodStart.Year, periodStart.Month, periodStart.Day, 0, 0, 0, periodStart.Offset);
+
+        // Begin one day early so bands that wrap midnight (e.g. 20:00-08:00) still
+        // contribute their overnight slice when the period starts mid-band.
+        var day = new DateTimeOffset(periodStart.Year, periodStart.Month, periodStart.Day, 0, 0, 0, periodStart.Offset)
+            .AddDays(-1);
 
         while (day < periodEnd)
         {

@@ -138,11 +138,11 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 8: Comprehensive Verification & Automated Testing
-- [ ] **8.1 Unit Tests**
-  - [ ] Rollover detection unit tests (normal consumption, rollover edge case, negative anomaly).
-  - [ ] Time-of-Use tariff calculation engine tests.
-  - [ ] Idempotent billing job logic tests.
-- [ ] **8.2 Integration Tests**
-  - [ ] Test Minimal API endpoints using `WebApplicationFactory`.
-  - [ ] Test Ingest readings batch -> Run Billing Job -> Reconcile Payment workflow.
-- [ ] **8.3 Final Automated Git Push**: Run all tests, ensure 100% passing, update all checkboxes to `[x]`, and push to `origin dev`.
+- [x] **8.1 Unit Tests**
+  - [x] Rollover detection unit tests (normal consumption, rollover edge case, negative anomaly).
+  - [x] Time-of-Use tariff calculation engine tests.
+  - [x] Idempotent billing job logic tests.
+- [x] **8.2 Integration Tests**
+  - [x] Test Minimal API endpoints using `WebApplicationFactory`.
+  - [x] Test Ingest readings batch -> Run Billing Job -> Reconcile Payment workflow.
+- [x] **8.3 Final Automated Git Push**: Run all tests, ensure 100% passing, update all checkboxes to `[x]`, and push to `origin dev`.
