@@ -20,6 +20,12 @@ RUN dotnet publish "EnergyMetering.API.csproj" -c Release -o /app/publish /p:Use
 
 # Stage 2: Runtime
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+
+# Npgsql probes native GSSAPI support on connect; install it to avoid load warnings.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgssapi-krb5-2 \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081

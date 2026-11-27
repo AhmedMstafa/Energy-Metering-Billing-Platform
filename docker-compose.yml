@@ -16,12 +16,12 @@ services:
       - DB_USER=${DB_USER:-postgres}
       - DB_PASSWORD=${DB_PASSWORD:-postgres123}
       - DB_SSL_MODE=${DB_SSL_MODE:-Prefer}
-      # Observability (Seq)
-      - Seq__ServerUrl=http://energy-seq:5341
-      # Security & JWT
-      - Jwt__Issuer=${JWT_ISSUER:-EnergyPlatform}
-      - Jwt__Audience=${JWT_AUDIENCE:-EnergyPlatformClients}
-      - Jwt__Key=${JWT_KEY:-YourSuperSecretLongKey2026!MustBeAtLeast32Bytes}
+      # Observability (Seq) — Seq listens on port 80 inside its container.
+      - Seq__ServerUrl=http://energy-seq:80
+      # Security & JWT — values are supplied by the untracked .env file.
+      - JWT_ISSUER=${JWT_ISSUER:-EnergyPlatform}
+      - JWT_AUDIENCE=${JWT_AUDIENCE:-EnergyPlatformClients}
+      - JWT_KEY=${JWT_KEY:?JWT_KEY must be set in .env (see .env.example)}
     depends_on:
       energy-db:
         condition: service_healthy

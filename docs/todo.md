@@ -126,14 +126,14 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 7: Docker Containerization & Deployment Readiness
-- [ ] **7.1 Docker Configuration**
-  - [ ] Multi-stage `Dockerfile` optimized for ASP.NET Core 10 Minimal API.
-  - [ ] `docker-compose.yml` with API, PostgreSQL 17, and Seq logging services.
-  - [ ] Environment variable mapping from `.env` (individual DB parameters, no hardcoded connection string).
-- [ ] **7.2 Health Checks & Observability**
-  - [ ] Configure ASP.NET Core Health Checks (`/health/live`, `/health/ready` checking DB connectivity).
-  - [ ] Validate Docker build and container startup locally (`docker compose up --build`).
-- [ ] **7.3 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
+- [x] **7.1 Docker Configuration**
+  - [x] Multi-stage `Dockerfile` optimized for ASP.NET Core 10 Minimal API.
+  - [x] `docker-compose.yml` with API, PostgreSQL 17, and Seq logging services.
+  - [x] Environment variable mapping from `.env` (individual DB parameters, no hardcoded connection string).
+- [x] **7.2 Health Checks & Observability**
+  - [x] Configure ASP.NET Core Health Checks (`/health/live`, `/health/ready` checking DB connectivity).
+  - [x] Validate Docker build and container startup locally (`docker compose up --build`).
+- [x] **7.3 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
 
 ---
 

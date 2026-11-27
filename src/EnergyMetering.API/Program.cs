@@ -5,6 +5,8 @@ using EnergyMetering.API.Services;
 using EnergyMetering.Application.Common.Interfaces;
 using EnergyMetering.Application.Extensions;
 using EnergyMetering.Infrastructure.Extensions;
+using EnergyMetering.Infrastructure.HealthChecks;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -23,6 +25,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApiAuthentication(builder.Configuration, builder.Environment);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseHealthCheck>("database", tags: ["ready"]);
 builder.Services.AddOpenApi();
 
 // Serialize enums as documented strings (e.g. "SmartThreePhase") in requests and responses.
@@ -44,6 +48,15 @@ app.MapOpenApi();
 app.MapScalarApiReference(); // Interactive UI at /scalar/v1
 
 app.MapEnergyMeteringEndpoints();
+
+app.MapHealthChecks("/health/live", new HealthCheckOptions
+{
+    Predicate = _ => false
+});
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = check => check.Tags.Contains("ready")
+});
 
 app.Run();
 
