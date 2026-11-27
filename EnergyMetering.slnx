@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EnergyMetering.API/EnergyMetering.API.csproj" />
+    <Project Path="src/EnergyMetering.Application/EnergyMetering.Application.csproj" />
+    <Project Path="src/EnergyMetering.Domain/EnergyMetering.Domain.csproj" />
+    <Project Path="src/EnergyMetering.Infrastructure/EnergyMetering.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EnergyMetering.IntegrationTests/EnergyMetering.IntegrationTests.csproj" />
+    <Project Path="tests/EnergyMetering.UnitTests/EnergyMetering.UnitTests.csproj" />
+  </Folder>
+</Solution>

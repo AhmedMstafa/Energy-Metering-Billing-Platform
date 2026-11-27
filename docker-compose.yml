@@ -1,0 +1,72 @@
+services:
+  energy-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: energy-metering-api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-5000}:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      # Decomposed DB parameters (No static connection strings!)
+      - DB_HOST=energy-db
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-EnergyMeteringDb}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres123}
+      - DB_SSL_MODE=${DB_SSL_MODE:-Prefer}
+      # Observability (Seq)
+      - Seq__ServerUrl=http://energy-seq:5341
+      # Security & JWT
+      - Jwt__Issuer=${JWT_ISSUER:-EnergyPlatform}
+      - Jwt__Audience=${JWT_AUDIENCE:-EnergyPlatformClients}
+      - Jwt__Key=${JWT_KEY:-YourSuperSecretLongKey2026!MustBeAtLeast32Bytes}
+    depends_on:
+      energy-db:
+        condition: service_healthy
+      energy-seq:
+        condition: service_started
+    networks:
+      - energy-network
+
+  energy-db:
+    image: postgres:17-alpine
+    container_name: energy-metering-db
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${DB_NAME:-EnergyMeteringDb}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres123}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-EnergyMeteringDb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - energy-network
+
+  energy-seq:
+    image: datalust/seq:latest
+    container_name: energy-metering-seq
+    restart: unless-stopped
+    ports:
+      - "${SEQ_PORT:-5341}:80"
+    environment:
+      - ACCEPT_EULA=Y
+    volumes:
+      - seq_data:/data
+    networks:
+      - energy-network
+
+networks:
+  energy-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  seq_data:
