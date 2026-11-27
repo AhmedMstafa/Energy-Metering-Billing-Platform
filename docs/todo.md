@@ -31,19 +31,19 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 2: Domain Layer (Pure C# & Energy Metering Core)
-- [ ] **2.1 Base Primitives & Exceptions**
-  - [ ] Implement `BaseEntity` (Id, CreatedAt, CreatedBy, UpdatedAt, IsDeleted).
-  - [ ] Implement `IAggregateRoot`, `IDomainEvent`, and `ValueObject`.
-  - [ ] Implement `Result<T>` and Domain Exceptions (`DomainValidationException`, `NegativeConsumptionException`, `MeterRolloverException`).
-- [ ] **2.2 Domain Entities & Enums**
-  - [ ] Enums: `MeterType`, `MeterStatus`, `TimeBandType`, `InvoiceStatus`, `BillingJobStatus`, `ReconciliationStatus`.
-  - [ ] Entities: `Organization`, `Meter`, `MeterReading`, `ReadingCorrection`, `NegativeConsumptionAnomaly`, `MeterCalibration`.
-  - [ ] Tariff Entities: `Tariff`, `TariffTimeBand`, `TariffTier`, `TariffSimulation`.
-  - [ ] Billing & Finance Entities: `BillingJobExecution`, `Invoice`, `InvoiceLineItem`, `BankStatement`, `BankTransaction`, `PaymentReconciliation`, `WebhookSubscription`, `AuditLog`.
-- [ ] **2.3 Rollover & Anomaly Calculation Logic**
-  - [ ] Implement meter rollover algorithm: `Delta = (MaxMeterValue - Previous) + CurrentReading`.
-  - [ ] Implement negative consumption detection & validation logic.
-- [ ] **2.4 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
+- [x] **2.1 Base Primitives & Exceptions**
+  - [x] Implement `BaseEntity` (Id, CreatedAt, CreatedBy, UpdatedAt, IsDeleted).
+  - [x] Implement `IAggregateRoot`, `IDomainEvent`, and `ValueObject`.
+  - [x] Implement `Result<T>` and Domain Exceptions (`DomainValidationException`, `NegativeConsumptionException`, `MeterRolloverException`).
+- [x] **2.2 Domain Entities & Enums**
+  - [x] Enums: `MeterType`, `MeterStatus`, `TimeBandType`, `InvoiceStatus`, `BillingJobStatus`, `ReconciliationStatus`.
+  - [x] Entities: `Organization`, `Meter`, `MeterReading`, `ReadingCorrection`, `NegativeConsumptionAnomaly`, `MeterCalibration`.
+  - [x] Tariff Entities: `Tariff`, `TariffTimeBand`, `TariffTier`, `TariffSimulation`.
+  - [x] Billing & Finance Entities: `BillingJobExecution`, `Invoice`, `InvoiceLineItem`, `BankStatement`, `BankTransaction`, `PaymentReconciliation`, `WebhookSubscription`, `AuditLog`.
+- [x] **2.3 Rollover & Anomaly Calculation Logic**
+  - [x] Implement meter rollover algorithm: `Delta = (MaxMeterValue - Previous) + CurrentReading`.
+  - [x] Implement negative consumption detection & validation logic.
+- [x] **2.4 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
 
 ---
 
