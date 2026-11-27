@@ -9,7 +9,7 @@ namespace EnergyMetering.Infrastructure.Services;
 /// <summary>
 /// Splits a billing interval into daily time-band slices, then applies consumption tiers.
 /// </summary>
-public sealed class TariffEngine : ITariffEngine
+public sealed class TimeOfUseCalculationEngine : ITariffEngine
 {
     public TariffCalculationDto Calculate(
         Tariff tariff,

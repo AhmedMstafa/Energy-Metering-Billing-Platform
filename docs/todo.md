@@ -88,22 +88,22 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 5: Billing Engine & Payment Reconciliation
-- [ ] **5.1 Idempotent Billing Engine**
-  - [ ] Implement `TimeOfUseCalculationEngine` (splits hourly consumption into Peak, Shoulder, OffPeak and applies tiers).
-  - [ ] `RunBillingJobCommand` + Handler:
-    - Compute SHA256 idempotency hash for `(OrganizationId, PeriodStart, PeriodEnd)`.
-    - Prevent duplicate billing runs if already completed.
-    - Generate `Invoice` and itemized `InvoiceLineItems` for each active meter.
-- [ ] **5.2 Bank Statement & Payment Reconciliation**
-  - [ ] `ImportBankStatementCommand` + Handler (imports transactions, runs auto-matching heuristics).
-  - [ ] `ManualReconciliationMatchCommand` + Handler (manual allocation to open invoices).
-  - [ ] `GenerateSettlementSummaryQuery` + Handler.
-- [ ] **5.3 Reporting & Integration**
-  - [ ] `ExportRegulatoryReportQuery` + Handler.
-  - [ ] `ExportBillingCsvQuery` + Handler.
-  - [ ] `QueryCustomerConsumptionQuery` + Handler.
-  - [ ] `SubscribeWebhooksForInvoicesCommand` + Handler.
-- [ ] **5.4 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
+- [x] **5.1 Idempotent Billing Engine**
+  - [x] Implement `TimeOfUseCalculationEngine` (splits hourly consumption into Peak, Shoulder, OffPeak and applies tiers).
+  - [x] `RunBillingJobCommand` + Handler:
+    - [x] Compute SHA256 idempotency hash for `(OrganizationId, PeriodStart, PeriodEnd)`.
+    - [x] Prevent duplicate billing runs if already completed.
+    - [x] Generate `Invoice` and itemized `InvoiceLineItems` for each active meter.
+- [x] **5.2 Bank Statement & Payment Reconciliation**
+  - [x] `ImportBankStatementCommand` + Handler (imports transactions, runs auto-matching heuristics).
+  - [x] `ManualReconciliationMatchCommand` + Handler (manual allocation to open invoices).
+  - [x] `GenerateSettlementSummaryQuery` + Handler.
+- [x] **5.3 Reporting & Integration**
+  - [x] `ExportRegulatoryReportQuery` + Handler.
+  - [x] `ExportBillingCsvQuery` + Handler.
+  - [x] `QueryCustomerConsumptionQuery` + Handler.
+  - [x] `SubscribeWebhooksForInvoicesCommand` + Handler.
+- [x] **5.4 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
 
 ---
 

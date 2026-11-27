@@ -30,7 +30,7 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
         services.AddScoped<IRolloverDetector, RolloverDetector>();
-        services.AddScoped<ITariffEngine, TariffEngine>();
+        services.AddScoped<ITariffEngine, TimeOfUseCalculationEngine>();
         services.AddScoped<IBillingService, BillingService>();
         services.AddScoped<IPaymentMatcher, PaymentMatcher>();
         services.AddScoped<IIdempotencyService, IdempotencyService>();
