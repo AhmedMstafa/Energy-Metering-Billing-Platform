@@ -48,18 +48,18 @@ Check off items `[x]` as they are completed.
 ---
 
 ## Phase 3: Infrastructure & Persistence Layer (No Static Connection Strings)
-- [ ] **3.1 Dynamic DB Connection Builder & EF Core Configuration**
-  - [ ] Implement dynamic connection string builder reading individual `.env` variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSL_MODE`) — NO static connection string in `appsettings.json`.
-  - [ ] Implement `ApplicationDbContext` with `IApplicationDbContext`.
-  - [ ] Create Fluent API configurations for all entities (enforce `decimal(18,4)` for kWh and currencies, foreign keys, unique indexes).
-  - [ ] Add `AuditableEntityInterceptor` for automatic timestamps.
-- [ ] **3.2 Database Migrations & Seeding**
-  - [ ] Generate Initial EF Core Migration (`InitialEnergyMeteringDb`).
-  - [ ] Seed initial Organization, Sample Tariffs (Residential TOU, Commercial TOU), Test Meters.
-- [ ] **3.3 Infrastructure Services**
-  - [ ] Implement `IdempotencyService` (database-backed cache for `Idempotency-Key` header).
-  - [ ] Implement `CsvExportService` for streaming high-volume billing CSV exports.
-- [ ] **3.4 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
+- [x] **3.1 Dynamic DB Connection Builder & EF Core Configuration**
+  - [x] Implement dynamic connection string builder reading individual `.env` variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSL_MODE`) — NO static connection string in `appsettings.json`.
+  - [x] Implement `ApplicationDbContext` with `IApplicationDbContext`.
+  - [x] Create Fluent API configurations for all entities (enforce `decimal(18,4)` for kWh and currencies, foreign keys, unique indexes).
+  - [x] Add `AuditableEntityInterceptor` for automatic timestamps.
+- [x] **3.2 Database Migrations & Seeding**
+  - [x] Generate Initial EF Core Migration (`InitialEnergyMeteringDb`).
+  - [x] Seed initial Organization, Sample Tariffs (Residential TOU, Commercial TOU), Test Meters.
+- [x] **3.3 Infrastructure Services**
+  - [x] Implement `IdempotencyService` (database-backed cache for `Idempotency-Key` header).
+  - [x] Implement `CsvExportService` for streaming high-volume billing CSV exports.
+- [x] **3.4 Automated Git Push Verification**: Run build, mark items `[x]`, commit & push to `origin dev`.
 
 ---
 
